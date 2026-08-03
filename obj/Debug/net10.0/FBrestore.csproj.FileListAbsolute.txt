@@ -1,0 +1,14 @@
+C:\Users\Suporte\Documents\c#\FBrestore\bin\Debug\net10.0\FBrestore.exe
+C:\Users\Suporte\Documents\c#\FBrestore\bin\Debug\net10.0\FBrestore.deps.json
+C:\Users\Suporte\Documents\c#\FBrestore\bin\Debug\net10.0\FBrestore.runtimeconfig.json
+C:\Users\Suporte\Documents\c#\FBrestore\bin\Debug\net10.0\FBrestore.dll
+C:\Users\Suporte\Documents\c#\FBrestore\bin\Debug\net10.0\FBrestore.pdb
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\FBrestore.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\FBrestore.AssemblyInfoInputs.cache
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\FBrestore.AssemblyInfo.cs
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\FBrestore.csproj.CoreCompileInputs.cache
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\FBrestore.dll
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\refint\FBrestore.dll
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\FBrestore.pdb
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\FBrestore.genruntimeconfig.cache
+C:\Users\Suporte\Documents\c#\FBrestore\obj\Debug\net10.0\ref\FBrestore.dll
