@@ -41,6 +41,7 @@ namespace FBrestore.Entities
             if (File.Exists(gbak))
             {
                 System.Console.WriteLine("Cheguei aqui");
+                System.Console.WriteLine();
             }
             else
             {

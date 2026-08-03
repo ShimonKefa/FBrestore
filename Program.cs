@@ -8,7 +8,7 @@ namespace FBrestore
         {
             EnvironmentServices env = new EnvironmentServices();
             env.EnsureCreated();
-            System.Console.WriteLine("Coloque a versão do banco");
+            System.Console.WriteLine("Coloque a versão do banco (25, 30, 50)");
             float aux1 = float.Parse(Console.ReadLine() ?? "2.5");
             BancoPath db = new BancoPath(aux1);
 
