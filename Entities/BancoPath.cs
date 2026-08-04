@@ -1,38 +1,52 @@
 using FBrestore.Services;
-
+using System.IO;
 namespace FBrestore.Entities
 {
     public class BancoPath
     {
-        public float BancoVersao {get; set;}
+        public string BancoVersao {get; set;}
         public string? bancoPath { get; set; }
         public string FB_BIN {get; set;}
         public const string DB_USER = "SYSDBA";
         public const string DB_PASSW = "masterkey";
         public string Log {get; set;}
+
+
+
+
         public EnvironmentServices env = new EnvironmentServices();
 
-        public BancoPath(float bancoVersao)
+        public BancoPath(string bancoVersao)
         {
             BancoVersao = bancoVersao;
-            bancoPath = env.ApplicationCorruptedDBFolder;
-        
-            if(BancoVersao == 25 || BancoVersao == 2.5)
+            bancoPath = env.ApplicationCorruptedDBFile;
+
+            switch (bancoVersao)
             {
+                case "25":
                 FB_BIN = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Firebird\\Firebird_2_5\\bin");
-                //ChegueiAteAqui();
-                
-            }
-            if(BancoVersao == 30 || BancoVersao == 3.0)
-            {
+                ChegueiAteAqui();
+                break;
+
+                case "30":
                 FB_BIN = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Firebird\\Firebird_3_0");
-                //ChegueiAteAqui();
-            }
-            if(BancoVersao == 50 || BancoVersao == 5.0)
-            {
+                ChegueiAteAqui();
+                break;
+
+                case "50":
                 FB_BIN = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Firebird\\Firebird_5_0");
-                //ChegueiAteAqui();
+                ChegueiAteAqui();
+                break;
+
+                default:
+                throw new ArgumentException("Versão do Firebird não suportada.");
+
             }
+            
+            Log = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            "FBrestore",
+            "log_manutencao.txt");
         }
 
         public void ChegueiAteAqui()
@@ -40,7 +54,7 @@ namespace FBrestore.Entities
             string gbak = Path.Combine(FB_BIN, "gbak.exe");
             if (File.Exists(gbak))
             {
-                System.Console.WriteLine("Cheguei aqui");
+                System.Console.WriteLine("ok");
                 System.Console.WriteLine();
             }
             else
@@ -52,7 +66,12 @@ namespace FBrestore.Entities
 
         public override string ToString()
         {
-            return $"|| Versão: {BancoVersao} || Path: {bancoPath} || FB_BIN: {FB_BIN} || DB_USER: {DB_USER} || DB_PASSW: {DB_PASSW}||";
+            return $@"
+|| Versão: {BancoVersao} 
+|| Path: {bancoPath} 
+|| FB_BIN: {FB_BIN} 
+|| DB_USER: {DB_USER} 
+|| DB_PASSW: {DB_PASSW}";
         }
     }
-}
+} 

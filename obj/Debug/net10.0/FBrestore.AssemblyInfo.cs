@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FBrestore")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e19b957ee5a7418038f5b3cee1210460aaf17899")]
 [assembly: System.Reflection.AssemblyProductAttribute("FBrestore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FBrestore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
