@@ -1,0 +1,17 @@
+# Build
+bin/
+obj/
+
+# Release
+Release/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# Logs
+*.log

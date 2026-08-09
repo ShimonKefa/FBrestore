@@ -23,19 +23,29 @@ namespace FBrestore.Entities
 
             switch (bancoVersao)
             {
+
                 case "25":
                 FB_BIN = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Firebird\\Firebird_2_5\\bin");
-                ChegueiAteAqui();
+                    if(Checked(FB_BIN) != true)
+                    {
+                       FB_BIN =  Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),"Firebird\\Firebird_2_5\\bin");   
+                    }                    
                 break;
 
                 case "30":
                 FB_BIN = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Firebird\\Firebird_3_0");
-                ChegueiAteAqui();
+                 if(Checked(FB_BIN) != true)
+                    {
+                       FB_BIN =  Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),"Firebird\\Firebird_3_0");   
+                    }
                 break;
 
                 case "50":
                 FB_BIN = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Firebird\\Firebird_5_0");
-                ChegueiAteAqui();
+                 if(Checked(FB_BIN) != true)
+                    {
+                       FB_BIN =  Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),"Firebird\\Firebird_5_0");   
+                    }
                 break;
 
                 default:
@@ -49,18 +59,16 @@ namespace FBrestore.Entities
             "log_manutencao.txt");
         }
 
-        public void ChegueiAteAqui()
+        public bool Checked(string path)
         {
-            string gbak = Path.Combine(FB_BIN, "gbak.exe");
+            string gbak = Path.Combine(path, "gbak.exe");
             if (File.Exists(gbak))
             {
-                System.Console.WriteLine("ok");
-                System.Console.WriteLine();
+                return true;
             }
             else
             {
-                System.Console.WriteLine("Caminho não encontrado");
-                System.Console.WriteLine();
+                return false;
             }
         }
 

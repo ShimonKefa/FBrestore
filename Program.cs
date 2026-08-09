@@ -1,5 +1,6 @@
 ﻿using FBrestore.Entities;
 using FBrestore.Services;
+using System.Threading;
 
 namespace FBrestore
 {
@@ -7,7 +8,9 @@ namespace FBrestore
     {
         static void Main()
         {
-            Console.Clear();
+            while(true)
+            {
+                Console.Clear();
             Console.Title = "FBRestore";
 
             EnvironmentServices env = new EnvironmentServices();
@@ -38,12 +41,22 @@ namespace FBrestore
                 RestoreService service = new RestoreService(banco);
 
                 Console.WriteLine("Escolha uma opção:");
-                Console.WriteLine("[1] Manutenção rápida");
-                Console.WriteLine("[2] Manutenção completa");
+                Console.WriteLine("[0] Sair");
+                Console.WriteLine("[1] Manutenção Simples");
+                Console.WriteLine("[2] Manutenção Completa");
+                Console.WriteLine("[3] Apenas Validar");
+                Console.WriteLine("[4] Pegar versão do FB");
+                Console.WriteLine("[5] Verificar ODS");
                 Console.Write("Opção: ");
 
-                switch (Console.ReadLine())
+                string aux1 = Console.ReadLine().Trim() ?? "0";
+                switch (aux1)
                 {
+                    case "0":
+                        Console.WriteLine("Saindo");
+                        Thread.Sleep(TimeSpan.FromSeconds(2));
+                        return;
+                    
                     case "1":
                         service.QuickMaintenance();
                         break;
@@ -51,6 +64,15 @@ namespace FBrestore
                     case "2":
                         service.FullMaintenance();
                         break;
+                    case "3":
+                        service.OnlyValidate();
+                        break;
+                    case "4":
+                        service.CheckFBVs();
+                        break;
+                    case "5":
+                        service.CheckDBods();
+                    break;
 
                     default:
                         Console.WriteLine("Opção inválida.");
@@ -67,6 +89,8 @@ namespace FBrestore
             Console.WriteLine();
             Console.WriteLine("Pressione qualquer tecla para sair...");
             Console.ReadKey();
+            }
+            
         }
     }
 }
