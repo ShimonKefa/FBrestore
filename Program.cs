@@ -10,7 +10,7 @@ namespace FBrestore
         {
             while(true)
             {
-                Console.Clear();
+            Console.Clear();
             Console.Title = "FBRestore";
 
             EnvironmentServices env = new EnvironmentServices();

@@ -10,8 +10,6 @@ namespace FBrestore.Services
         public string ApplicationFolderBackup = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "FBrestore\\backup");
         public string ApplicationCorruptedDBFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "FBrestore\\Corrupted");
         public string ApplicationCorruptedDBFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "FBrestore\\Corrupted\\DBCOM.RED");
-
-
         public string ApplicationFileRestored => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), $"FBrestore\\restore\\restored{TimeStamp:yyyy-MM-dd_HH-mm-ss}.fbd");
         public string ApplicationFileBackup => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), $"FBrestore\\backup\\BackupDB_{TimeStamp:yyyy-MM-dd_HH-mm-ss}.fbk");
 

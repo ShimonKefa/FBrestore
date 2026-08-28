@@ -70,6 +70,7 @@ namespace FBrestore.Services
             Console.WriteLine();
             Console.WriteLine($"Executando: {exe}");
             Console.WriteLine($"Caminho: {exePath}");
+            Console.WriteLine($"Argumentos: {string.Join(" ", arguments)}");
             Console.WriteLine();
 
             try
@@ -130,38 +131,34 @@ namespace FBrestore.Services
         //gfix
         public void CheckODS()
         {
-            ExecuteFirebirdCommand(
-            "gstat.exe",
-            "-h",
-            _db.bancoPath
-            );
+            ExecuteFirebirdCommand("gstat.exe", "-h", _db.bancoPath);
         }
+
         public void CheckFirebirdVersion()
         {
-            ExecuteFirebirdCommand(
-                "gfix.exe",
-                "-z"
-            );
+            ExecuteFirebirdCommand("gfix.exe", "-z");
         }
+
         public void Online()
         {
             ExecuteFirebirdCommand(
                 "gfix.exe",
                 "-online",
-                _db.bancoPath,
+                $"localhost:{_db.bancoPath}",
                 "-user",
                 BancoPath.DB_USER,
                 "-password",
                 BancoPath.DB_PASSW
             );
         }
+
         public void Validate()
         {
             ExecuteFirebirdCommand(
                 "gfix.exe",
                 "-v",
                 "-full",
-                _db.bancoPath,
+                $"localhost:{_db.bancoPath}",
                 "-user",
                 BancoPath.DB_USER,
                 "-password",
@@ -175,7 +172,7 @@ namespace FBrestore.Services
                 "gfix.exe",
                 "-mend",
                 "-ignore",
-                _db.bancoPath,
+                $"localhost:{_db.bancoPath}",
                 "-user",
                 BancoPath.DB_USER,
                 "-password",
@@ -188,7 +185,7 @@ namespace FBrestore.Services
             ExecuteFirebirdCommand(
                 "gfix.exe",
                 "-sweep",
-                _db.bancoPath,
+                $"localhost:{_db.bancoPath}",
                 "-user",
                 BancoPath.DB_USER,
                 "-password",
@@ -207,7 +204,7 @@ namespace FBrestore.Services
                 BancoPath.DB_USER,
                 "-password",
                 BancoPath.DB_PASSW,
-                _db.bancoPath,
+                $"localhost:{_db.bancoPath}",
                 env.ApplicationFileBackup
             );
         }
@@ -223,7 +220,22 @@ namespace FBrestore.Services
                 "-password",
                 BancoPath.DB_PASSW,
                 env.ApplicationFileBackup,
-                env.ApplicationFileRestored
+                $"localhost:{env.ApplicationFileRestored}"
+            );
+        }
+
+        public void QuickBackup_2_5()
+        {
+            ExecuteFirebirdCommand(
+                "gbak.exe",
+                "-b",
+                "-v",
+                "-user",
+                BancoPath.DB_USER,
+                "-password",
+                BancoPath.DB_PASSW,
+                $"localhost:{_db.bancoPath}",
+                env.ApplicationFileBackup
             );
         }
 
@@ -232,7 +244,7 @@ namespace FBrestore.Services
         {
             ExecuteFirebirdCommand(
                 "gbak.exe",
-                "-backup",
+                "-b",
                 "-v",
                 "-ignore",
                 "-garbage",
@@ -241,7 +253,7 @@ namespace FBrestore.Services
                 BancoPath.DB_USER,
                 "-password",
                 BancoPath.DB_PASSW,
-                _db.bancoPath,
+                $"localhost:{_db.bancoPath}",
                 env.ApplicationFileBackup
             );
         }
@@ -257,7 +269,7 @@ namespace FBrestore.Services
                 "-password",
                 BancoPath.DB_PASSW,
                 env.ApplicationFileBackup,
-                env.ApplicationFileRestored
+                $"localhost:{env.ApplicationFileRestored}"
             );
             Console.WriteLine("4. Colocando banco online...");
         }
@@ -271,20 +283,27 @@ namespace FBrestore.Services
             Validate();
 
             Thread.Sleep(TimeSpan.FromSeconds(2));
-            Console.WriteLine("Criando backup...");
-            QuickBackup();
-
+            if(_db.BancoVersao == "25")
+            {
+                Console.WriteLine("Criando backup...");
+                QuickBackup_2_5();
+            }
+            else
+            {
+                QuickBackup();
+            }
             Thread.Sleep(TimeSpan.FromSeconds(2));
             Console.WriteLine("Restaurando banco");
             QuickRestore();
-            
+
             Console.WriteLine("Tornando o Banco Online");
             Online();
 
             Thread.Sleep(TimeSpan.FromSeconds(2));
             Console.WriteLine("Manutenção concluída com sucesso.");
-            Thread.Sleep(TimeSpan.FromSeconds(10)); 
+            Thread.Sleep(TimeSpan.FromSeconds(10));
         }
+
         public void FullMaintenance()
         {
             Console.WriteLine("Validação da versão do banco de dados");
@@ -323,13 +342,14 @@ namespace FBrestore.Services
             Validate();
             Thread.Sleep(TimeSpan.FromSeconds(2));
         }
+
         public void CheckFBVs()
         {
             Console.WriteLine("Verficando versão do Firebird");
             CheckFirebirdVersion();
         }
 
-       public void CheckDBods()
+        public void CheckDBods()
         {
             Console.WriteLine("Verificando versão do Banco de Dados");
             CheckODS();
