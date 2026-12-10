@@ -50,7 +50,17 @@ namespace FBrestore
                 Console.WriteLine("[6] Mudar dialeto do banco");
                 Console.Write("Opção: ");
 
-                string aux1 = Console.ReadLine().Trim() ?? "0";
+                    try
+                    {
+                         string aux1 = Console.ReadLine().Trim() ?? "0";
+                    } 
+                    catch(Exception ex)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        System.Console.WriteLine($"Erro: {ex.Message}");
+                         Console.ResetColor();
+                    } 
+               
                 switch (aux1)
                 {
                     case "0":
@@ -76,9 +86,25 @@ namespace FBrestore
                     break;
 
                     case "6":
-                        Console.WriteLine("Coloque o dialeto");
-                        string dialeto = Console.ReadLine();
-                        service.ChangeDialects(dialeto);
+                            try
+                            {
+                                Console.WriteLine("Coloque o dialeto");
+                                string dialeto = Console.ReadLine();
+                                service.ChangeDialects(dialeto);
+                            }
+                            catch(InputException ex)
+                            {
+                                Console.ForegroundColor = ConsoleColor.Red;
+                                System.Console.WriteLine($"Erro: {ex.Message}");
+                                Console.ResetColor();
+                            }
+                            catch(Exception ex)
+                            {
+                                Console.ForegroundColor = ConsoleColor.Red;
+                                System.Console.WriteLine($"Erro: {ex.Message}");
+                                Console.ResetColor();
+                            }
+                            
                     break;
                     default:
                         Console.WriteLine("Opção inválida.");
