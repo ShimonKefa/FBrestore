@@ -77,9 +77,9 @@ namespace FBrestore
 
                     case "6":
                         Console.WriteLine("Coloque o dialeto");
-                        int dialeto = Convert.ToInt32(Console.ReadLine());
+                        string dialeto = Console.ReadLine();
                         service.ChangeDialects(dialeto);
-
+                    break;
                     default:
                         Console.WriteLine("Opção inválida.");
                         break;
