@@ -274,6 +274,21 @@ namespace FBrestore.Services
             Console.WriteLine("4. Colocando banco online...");
         }
 
+        public void DialectChange(int aux1)
+        {
+            ExecuteFirebirdCommand(
+                "gfix.exe",
+                "-sql_dialect",
+                aux1,
+                "-user",
+                BancoPath.DB_USER,
+                 "-password",
+                BancoPath.DB_PASSW,
+                $"localhost:{_db.BancoPath}" 
+            );
+            CheckODS();
+        }
+
         public void QuickMaintenance()
         {
             Console.WriteLine("Validação da versão do banco de dados");
@@ -354,5 +369,12 @@ namespace FBrestore.Services
             Console.WriteLine("Verificando versão do Banco de Dados");
             CheckODS();
         }
+
+        public void ChangeDialects(int aux1)
+        {
+            DialectChange(aux1);
+        }
+
+
     }
 }

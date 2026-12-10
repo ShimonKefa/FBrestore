@@ -47,6 +47,7 @@ namespace FBrestore
                 Console.WriteLine("[3] Apenas Validar");
                 Console.WriteLine("[4] Pegar versão do FB");
                 Console.WriteLine("[5] Verificar ODS");
+                Console.WriteLine("[6] Mudar dialeto do banco");
                 Console.Write("Opção: ");
 
                 string aux1 = Console.ReadLine().Trim() ?? "0";
@@ -73,6 +74,11 @@ namespace FBrestore
                     case "5":
                         service.CheckDBods();
                     break;
+
+                    case "6":
+                        Console.WriteLine("Coloque o dialeto");
+                        int dialeto = Convert.ToInt32(Console.ReadLine());
+                        service.ChangeDialects(dialeto);
 
                     default:
                         Console.WriteLine("Opção inválida.");
