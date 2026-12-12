@@ -8,28 +8,32 @@ namespace FBrestore
     {
         static void Main()
         {
-            while(true)
+            while (true)
             {
+                try
+            {
+            Console.Write("Versão do Firebird (25, 30 ou 50): ");
+            string? versao = Console.ReadLine().Trim();
+            if(versao is not ("25" or "30" or "50")){
+                Console.WriteLine("Versão digitada não confere com os tipos listados");
+                continue;
+            }
             Console.Clear();
             Console.Title = "FBRestore";
-
             EnvironmentServices env = new EnvironmentServices();
             env.EnsureCreated();
-
             Console.WriteLine("====================================");
             Console.WriteLine("            FBRestore");
             Console.WriteLine("====================================");
             Console.WriteLine();
-
-            Console.Write("Versão do Firebird (25, 30 ou 50): ");
-            string? versao = Console.ReadLine();
-
             if (string.IsNullOrWhiteSpace(versao))
             {
                 Console.WriteLine("Versão inválida.");
                 return;
             }
 
+            while(true)
+            {
             try
             {
                 BancoPath banco = new BancoPath(versao);
@@ -41,58 +45,59 @@ namespace FBrestore
                 RestoreService service = new RestoreService(banco);
 
                 Console.WriteLine("Escolha uma opção:");
-                Console.WriteLine("[0] Sair");
+                Console.WriteLine("[0] voltar");
                 Console.WriteLine("[1] Manutenção Simples");
                 Console.WriteLine("[2] Manutenção Completa");
                 Console.WriteLine("[3] Apenas Validar");
                 Console.WriteLine("[4] Pegar versão do FB");
                 Console.WriteLine("[5] Verificar ODS");
                 Console.WriteLine("[6] Mudar dialeto do banco");
+                Console.WriteLine("[9] SAIR") ;
                 Console.Write("Opção: ");
 
-                    try
-                    {
-                         string aux1 = Console.ReadLine().Trim() ?? "0";
-                    } 
-                    catch(Exception ex)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        System.Console.WriteLine($"Erro: {ex.Message}");
-                         Console.ResetColor();
-                    } 
-               
-                switch (aux1)
-                {
-                    case "0":
-                        Console.WriteLine("Saindo");
-                        Thread.Sleep(TimeSpan.FromSeconds(2));
-                        return;
                     
-                    case "1":
+                string aux1 = Console.ReadLine().Trim() ?? "0";
+                if(!int.TryParse(aux1, out int op) ||op < 0 || op > 9){
+                    Console.WriteLine("Operação incorreta");
+                    continue;
+                }
+                bool voltarTela = false;
+               
+                switch (op)
+                {
+                    case 0:
+                         voltarTela = true;
+                         break;                                
+                    case 1:
                         service.QuickMaintenance();
                         break;
 
-                    case "2":
+                    case 2:
                         service.FullMaintenance();
                         break;
-                    case "3":
+                    case 3:
                         service.OnlyValidate();
                         break;
-                    case "4":
+                    case 4:
                         service.CheckFBVs();
                         break;
-                    case "5":
+                    case 5:
                         service.CheckDBods();
                     break;
 
-                    case "6":
+                    case 6:
                             try
                             {
-                                Console.WriteLine("Coloque o dialeto");
-                                string dialeto = Console.ReadLine();
-                                service.ChangeDialects(dialeto);
+                                Console.WriteLine("Coloque o dialeto, [1] [3]");
+                                string dialeto = Console.ReadLine().Trim();
+                                if(!int.TryParse(dialeto, out int dial) || dial is not (1 or 3))
+                                {
+                                    System.Console.WriteLine("Digite o dialeto correto: [1] ou [3]");
+                                    dial = 1;
+                                }
+                                service.ChangeDialects(dial);
                             }
-                            catch(InputException ex)
+                            catch(IOException ex)
                             {
                                 Console.ForegroundColor = ConsoleColor.Red;
                                 System.Console.WriteLine($"Erro: {ex.Message}");
@@ -106,10 +111,18 @@ namespace FBrestore
                             }
                             
                     break;
+                    case 9:
+                        Console.WriteLine("Saindo");
+                        Thread.Sleep(TimeSpan.FromSeconds(2));
+                        return;
+                    break;
                     default:
                         Console.WriteLine("Opção inválida.");
                         break;
                 }
+                if(voltarTela)
+                Console.Clear();
+                break;
             }
             catch (Exception ex)
             {
@@ -122,7 +135,13 @@ namespace FBrestore
             Console.WriteLine("Pressione qualquer tecla para sair...");
             Console.ReadKey();
             }
-            
+            }
+            catch(Exception ex){
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine($"Erro: {ex.Message}");
+                Console.ResetColor();
+            }   
+            }
         }
     }
 }

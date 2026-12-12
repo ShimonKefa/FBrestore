@@ -274,19 +274,18 @@ namespace FBrestore.Services
             Console.WriteLine("4. Colocando banco online...");
         }
 
-        public void DialectChange(string aux1)
+        public void DialectChange(int aux1)
         {
             ExecuteFirebirdCommand(
                 "gfix.exe",
                 "-sql_dialect",
-                aux1,
+                $"{aux1}",
                 "-user",
                 BancoPath.DB_USER,
                  "-password",
                 BancoPath.DB_PASSW,
                 $"localhost:{env.ApplicationCorruptedDBFile}" 
             );
-            CheckODS();
         }
 
         public void QuickMaintenance()
@@ -370,9 +369,10 @@ namespace FBrestore.Services
             CheckODS();
         }
 
-        public void ChangeDialects(string aux1)
+        public void ChangeDialects(int aux1)
         {
             DialectChange(aux1);
+            CheckODS();
         }
 
 
